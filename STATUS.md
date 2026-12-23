@@ -1,5 +1,20 @@
 # Project Status — Agent-Based Simulation Learning Lab (`agent-sim-learning`)
 
+## 2026-12-23 — Synced Repo & Started Lesson 01 Draft
+
+### What we did & decided
+- Pulled `d3eb44c` (completed Lesson 00 + Lesson 01 starter) after discarding the old 13-line local draft of `lessons/00_python_warmup/work.py`.
+- Confirmed local `.venv` on this machine works (`mesa 3.5.3`, `numpy 2.5.5`, `pandas 3.1.1`, `matplotlib 3.11.2`). Scripts should be run via `.venv\Scripts\activate` + `python ...` (or `.venv\Scripts\python ...`), not `py ...` (which uses global Python).
+- Walked through Lesson 01's analytical Nash Equilibrium derivation (`a_0* = a_1* = 4.0`) and Python syntax for `candidates = [...]`, `key=lambda`, and trailing commas.
+- Saved A.'s first work-in-progress draft of `lessons/01_mesa_baseline/work.py` (skeleton for `Broadcaster` and `TVMarketModel`, ready to finish `preview_profit` and `update_market`).
+
+### Current status
+- **State now:** Lesson 00 complete; Lesson 01 (`lessons/01_mesa_baseline/work.py`) is mid-draft.
+- **Next action:** Finish `Broadcaster` and `TVMarketModel` (including `preview_profit`, `update_market`, `step`, and policy sweep), then submit for trainer review.
+- **Waiting on / open questions:** A. to complete the first full runnable draft of `lessons/01_mesa_baseline/work.py`.
+
+---
+
 ## 2026-11-27 — Lesson 00 Completed & Lesson 01 Crafted
 
 ### What we did & decided

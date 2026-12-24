@@ -1,5 +1,22 @@
 # Project Status — Agent-Based Simulation Learning Lab (`agent-sim-learning`)
 
+## 2026-12-24 — Lesson 01 Draft Progress & Code Review
+
+### What we did & decided
+- Pulled `d65ba64` and set up the single root `.venv` on this Windows machine (`mesa 3.5.5`, `numpy 2.5.5`, `pandas 3.1.2`, `matplotlib 3.11.2`). Deleted the duplicate `lessons/00_python_warmup/.venv` that PyCharm had created earlier.
+- Expanded `lessons/01_mesa_baseline/work.py` with `preview_profit`, `update_market`, `step`, baseline run, and the ad-cap loop, then started reviewing and fixing bugs one by one:
+  - Fixed `def__init__` spacing syntax error in `Broadcaster`.
+  - Removed `share` and `profit` from `Broadcaster.__init__` inputs and initialized them to `0` internally (they are market outcomes, not starting inputs).
+  - Fixed `r = 0.4` in `TVMarketModel.__init__` (was `4.0`).
+- Talked through how `self.` stores model parameters inside each `TVMarketModel` instance, why `preview_profit` cannot reuse the stored/initial `share = 0`, and why a shared `evaluate_market(self, a_0, a_1)` helper on `TVMarketModel` lets both broadcasters test candidate ad loads against the rival's current ad load without duplicating formulas.
+
+### Current status
+- **State now:** Root `.venv` is ready; `lessons/01_mesa_baseline/work.py` is mid-fix (syntax error, `Broadcaster.__init__`, and `r = 0.4` are fixed, remaining bugs still to fix).
+- **Next action:** In `TVMarketModel`: (1) save remaining parameters (`step_size`, `V`, `delta`, `t`, `r`, `F`, `u_off`) onto `self` and replace `self.avg_surplus` with `self.cs = 0.0` and `self.welfare = 0.0`; (2) add a shared `evaluate_market(self, a_0, a_1)` helper using `self.` attributes and wire `preview_profit` and `update_market` to it (saving shares, profits, `cs`, and `welfare` back onto `self` and the channels); (3) polish `max(0.0, ...)` floor, `self.model.step_size`, Task 3 summary DataFrame, and the final 2–3 line comment.
+- **Waiting on / open questions:** A. to apply the remaining fixes in `lessons/01_mesa_baseline/work.py` on the other machine and run/verify against `README.md` Section 4.
+
+---
+
 ## 2026-12-23 — Synced Repo & Started Lesson 01 Draft
 
 ### What we did & decided
